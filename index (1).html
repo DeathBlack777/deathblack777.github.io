@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sara Mascia</title>
+  <meta name="description" content="Sara Mascia — astronomer, ISTA Prize Fellow at the Institute of Science and Technology Austria. Physics of galaxies in the early Universe.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside id="sidebar">
+    <img class="avatar" src="foto.jpg" alt="Sara Mascia">
+    <h1><a href="#" data-filter="all">Sara Mascia</a></h1>
+    <div class="desc">
+      astronomer<br>
+      ISTA Prize Fellow · Matthee Group<br>
+      Institute of Science and Technology Austria<br><br>
+      «If you love a flower that lives on a star, it is sweet to look at the sky at night. All the stars are a-bloom with flowers...»
+    </div>
+    <nav>
+      <a href="#" data-filter="all" class="active">home</a>
+      <a href="#research" data-filter="research">research</a>
+      <a href="#publications" data-filter="publications">publications</a>
+      <a href="#talks" data-filter="talks">talks</a>
+      <a href="#personal" data-filter="personal">personal</a>
+      <a href="#contact" data-filter="contact">contact</a>
+      <a href="cv.pdf" target="_blank">cv</a>
+    </nav>
+  </aside>
+
+  <main id="posts">
+
+    <article class="post" data-tags="research">
+      <h2>about</h2>
+      <p>I am an ISTA Prize Fellow in the Matthee Group at the Institute of Science and Technology Austria. I study the physics of galaxies in the early Universe.</p>
+      <p><em>Both of my research topics share a common question: how radiation escapes from compact, dense environments in the first billion years.</em></p>
+      <div class="perma"><a href="#research" data-filter="research">#research</a></div>
+    </article>
+
+    <article class="post" data-tags="research">
+      <h2>cosmic reionization</h2>
+      <figure>
+        <a href="figures/reionization.png" target="_blank"><img src="figures/reionization.png" alt="Cosmic reionization figure" onerror="this.closest('figure').hidden=true"></a>
+        <figcaption>Caption for the reionization figure.</figcaption>
+      </figure>
+      <p>I combine deep JWST spectroscopy and imaging with ground-based data to constrain how ionizing photons escape from galaxies, connecting direct Lyman-continuum measurements at intermediate redshift with indirect diagnostics applicable in the Epoch of Reionization.</p>
+      <div class="perma"><a href="#research" data-filter="research">#research</a></div>
+    </article>
+
+    <article class="post" data-tags="research">
+      <h2>little red / blue dots</h2>
+      <figure>
+        <a href="figures/lrd.png" target="_blank"><img src="figures/lrd.png" alt="Little Red Dots figure" onerror="this.closest('figure').hidden=true"></a>
+        <figcaption>Caption for the Little Red Dots figure.</figcaption>
+      </figure>
+      <p>I investigate the nature of Little Red Dots through their rest-frame UV (“blue”) component, aiming to establish whether it traces star formation in a host galaxy or light emerging from the central engine.</p>
+      <div class="perma"><a href="#research" data-filter="research">#research</a></div>
+    </article>
+
+    <article class="post" data-tags="publications">
+      <h2>publications</h2>
+      <p>The full, up-to-date list is on <a href="https://ui.adsabs.harvard.edu/search/q=author%3A%22Mascia%2C%20S.%22&amp;sort=date%20desc" target="_blank">NASA/ADS</a>.</p>
+      <ul>
+        <!-- TODO: add selected papers -->
+        <li><em>Title</em> — Mascia et al., Journal (Year)</li>
+        <li><em>Title</em> — Mascia et al., Journal (Year)</li>
+      </ul>
+      <div class="perma"><a href="#publications" data-filter="publications">#publications</a></div>
+    </article>
+
+    <article class="post" data-tags="talks">
+      <h2>talks</h2>
+      <ul>
+        <!-- TODO: add date and venue -->
+        <li><em>Ionizing photon production and escape in high-redshift galaxies</em> — ELT / MOSAIC meeting</li>
+      </ul>
+      <div class="perma"><a href="#talks" data-filter="talks">#talks</a></div>
+    </article>
+
+    <article class="post" data-tags="personal">
+      <h2>beyond research</h2>
+      <!-- TODO: make this your own -->
+      <p>Outside the office I write poetry, train, and watch a lot of cinema.</p>
+      <div class="perma"><a href="#personal" data-filter="personal">#personal</a></div>
+    </article>
+
+    <article class="post" data-tags="contact">
+      <h2>contact</h2>
+      <p>
+        <!-- TODO: replace with your address and links -->
+        email · <a href="mailto:sara.mascia@ista.ac.at">sara.mascia@ista.ac.at</a><br>
+        <a href="https://orcid.org/" target="_blank">orcid</a> ·
+        <a href="https://github.com/" target="_blank">github</a> ·
+        <a href="cv.pdf" target="_blank">cv (pdf)</a>
+      </p>
+      <div class="perma"><a href="#contact" data-filter="contact">#contact</a></div>
+    </article>
+
+  </main>
+
+  <footer><a href="#" data-filter="all">©</a> Sara Mascia</footer>
+
+  <script>
+    // Tag filter, like tumblr's /tagged pages. Without JS every post simply shows.
+    const posts = document.querySelectorAll('.post');
+    const navLinks = document.querySelectorAll('nav a');
+
+    function show(tag) {
+      posts.forEach(p => p.hidden = tag !== 'all' && p.dataset.tags !== tag);
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.filter === tag));
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(a =>
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const tag = a.dataset.filter;
+        history.replaceState(null, '', tag === 'all' ? location.pathname : '#' + tag);
+        show(tag);
+        window.scrollTo(0, 0);
+      })
+    );
+
+    show(location.hash.slice(1) || 'all');
+  </script>
+</body>
+</html>
