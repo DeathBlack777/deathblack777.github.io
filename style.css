@@ -92,6 +92,12 @@ a:hover { color: var(--title); text-decoration: underline; }
   line-height: 1.8;
   margin-bottom: 14px;
 }
+.rainbow {
+  background: linear-gradient(90deg, #e40303, #ff8c00, #f2c200, #008026, #004dff, #750787);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 nav { display: flex; flex-direction: column; gap: 5px; }
 nav a {
